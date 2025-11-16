@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook Interativo Nutri Plan</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fundo preto sutil */
+        }
+        /* Estilo para as barras de rolagem no conteúdo */
+        .scroll-content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .scroll-content::-webkit-scrollbar-thumb {
+            background-color: #10b981; /* verde esmeralda */
+            border-radius: 4px;
+        }
+        .scroll-content::-webkit-scrollbar-track {
+            background: #1f2937; /* cinza escuro */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+        
+        <!-- HEADER -->
+        <header class="p-6 md:p-10 bg-gray-900 border-b-4 border-green-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white">
+                <span class="text-green-400">💚</span> NUTRI PLAN: Guia Essencial
+            </h1>
+            <p class="mt-2 text-lg text-gray-400">O seu plano definitivo para Emagrecimento e Ganho de Massa Magra.</p>
+        </header>
+
+        <!-- INTRODUÇÃO E PRINCÍPIOS -->
+        <section class="p-6 md:p-8">
+            <h2 class="text-2xl font-bold mb-4 text-green-400">1. INTRODUÇÃO: A Ciência da Sua Transformação</h2>
+            <p class="text-gray-300">Seja bem-vindo(a) ao seu guia completo! Este eBook foi cuidadosamente elaborado para fornecer as estratégias exatas de treino e nutrição, focando na máxima eficiência: **chegar à falha muscular** (ou próximo dela) para otimizar a hipertrofia e planos nutricionais precisos.</p>
+            
+            <h3 class="text-xl font-semibold mt-6 mb-3 text-green-400">1.1 Princípios Fundamentais do Treinamento</h3>
+            <div class="bg-gray-700 p-4 rounded-lg">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-gray-400 border-b border-gray-600">
+                            <th class="py-2">Princípio</th>
+                            <th class="py-2">Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-700">
+                            <td class="py-2 font-medium text-white">Treino até a Falha (ou RPE 9)</td>
+                            <td class="py-2">Execute cada série até o ponto onde você não conseguiria completar mais nenhuma repetição com boa forma. Isso maximiza o estímulo hipertrófico.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 font-medium text-white">Não Circuitado</td>
+                            <td class="py-2">Os treinos são estruturados em séries tradicionais com descanso completo (90-120 segundos entre séries) para garantir que você possa aplicar força máxima em cada exercício.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE TREINOS -->
+        <section class="p-6 md:p-8 border-t border-gray-700">
+            <h2 class="text-3xl font-bold mb-6 text-green-400">2. PLANOS DE TREINAMENTO (4 Semanas)</h2>
+            
+            <!-- ABAS DE NAVEGAÇÃO DOS TREINOS -->
+            <div class="flex flex-wrap justify-start gap-2 mb-4">
+                <button onclick="showTraining('A')" class="tab-btn-training px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-green-600 hover:bg-green-700 text-white shadow-md" data-tab="A">Masc. ABC (3 Ex)</button>
+                <button onclick="showTraining('B')" class="tab-btn-training px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="B">Masc. ABCD (4 Ex)</button>
+                <button onclick="showTraining('C')" class="tab-btn-training px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="C">Fem. ABC (3 Ex)</button>
+                <button onclick="showTraining('D')" class="tab-btn-training px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="D">Fem. ABCD (4 Ex)</button>
+            </div>
+
+            <!-- CONTEÚDO DOS TREINOS -->
+            <div id="training-content" class="bg-gray-700 p-5 rounded-lg">
+                <!-- Conteúdo do Plano A (Visível por padrão) -->
+                <div id="training-A" class="training-plan">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">A. Plano Masculino ABC (3 Exercícios/Músculo)</h3>
+                    <p class="mb-2 text-gray-300">**Frequência:** 3x por semana | **Séries:** 3 | **Repetições:** 8-12 (até a falha).</p>
+                    <p class="mb-4 text-gray-300">**Cardio:** 3 sessões semanais de **HIIT** (15 minutos de picos de alta intensidade alternados com recuperação ativa).</p>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Dia</th>
+                                    <th class="p-2">Agrupamento Muscular</th>
+                                    <th class="p-2">Exercício (3 por músculo)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">A</td><td class="p-2">Peito, Tríceps, Abdômen</td><td class="p-2">Supino Reto Halteres, Supino Inclinado Máquina, Crossover Alto, Tríceps Corda Polia Alta, Tríceps Testa EZ, Extensão Tríceps Unilateral, Elevação de Pernas Suspenso, Prancha com Variação</td></tr>
+                                <tr><td class="p-2 font-bold text-white">B</td><td class="p-2">Costas, Bíceps, Trapézio</td><td class="p-2">Remada Curvada Halteres, Puxada Alta Aberta, Remada Baixa Triângulo, Rosca Direta Barra EZ, Rosca Martelo Halteres, Rosca Concentrada, Encolhimento de Ombros (Trapézio)</td></tr>
+                                <tr><td class="p-2 font-bold text-white">C</td><td class="p-2">Pernas (Completo), Ombros</td><td class="p-2">Agachamento Livre, Cadeira Extensora, Mesa Flexora, Panturrilha em Pé, Desenvolvimento Militar Halteres, Elevação Lateral, Elevação Frontal Cabo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo do Plano B -->
+                <div id="training-B" class="training-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">B. Plano Masculino ABCD (4 Exercícios/Músculo)</h3>
+                    <p class="mb-2 text-gray-300">**Frequência:** 4x por semana | **Séries:** 4 | **Repetições:** 6-10 (foco em carga, até a falha).</p>
+                    <p class="mb-4 text-gray-300">**Cardio:** 4 sessões semanais de **LISS** (30 minutos de caminhada rápida ou elíptico, intensidade moderada) após o treino de peso.</p>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Dia</th>
+                                    <th class="p-2">Agrupamento Muscular</th>
+                                    <th class="p-2">Exercício (4 por músculo)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">A</td><td class="p-2">Peito, Abdômen</td><td class="p-2">Supino Reto Barra, Supino Inclinado Halteres, Peck Deck (Fly), Flexão (Ponto de Falha), Roda Abdominal, Abdominal Infra Declinado, Crunch Máquina, Prancha Lateral (30s cada lado)</td></tr>
+                                <tr><td class="p-2 font-bold text-white">B</td><td class="p-2">Costas, Trapézio</td><td class="p-2">Levantamento Terra (peso moderado), Barra Fixa (ou Puxada Frontal Aberta), Remada Cavalinho, Pullover Halter, Encolhimento de Ombros Halteres (Séries + Pesadas)</td></tr>
+                                <tr><td class="p-2 font-bold text-white">C</td><td class="p-2">Ombros, Tríceps, Bíceps</td><td class="p-2">Desenvolvimento Máquina, Elevação Lateral Cabo (Sentado), Elevação Frontal Halteres, Remada Alta Corda, Tríceps Pulley V, Mergulho Paralelas (na máquina ou banco), Rosca Testa Halteres, Rosca Alternada Halteres, Rosca Scott Barra, Rosca Inversa Polia</td></tr>
+                                <tr><td class="p-2 font-bold text-white">D</td><td class="p-2">Pernas (Foco em Quadríceps e Posteriores)</td><td class="p-2">Leg Press 45º, Agachamento Smith, Cadeira Flexora Deitada, Stiff com Barra, Cadeira Adutora, Cadeira Extensora (Drop-set na última série), Panturrilha no Leg</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo do Plano C -->
+                <div id="training-C" class="training-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">C. Plano Feminino ABC (3 Exercícios/Músculo)</h3>
+                    <p class="mb-2 text-gray-300">**Frequência:** 3x por semana | **Séries:** 3 | **Repetições:** 10-15 (até a falha).</p>
+                    <p class="mb-4 text-gray-300">**Cardio:** 3 sessões semanais de **HIIT** (20 minutos na escada, alternando 30 segundos de alta velocidade com 60 segundos de recuperação).</p>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Dia</th>
+                                    <th class="p-2">Agrupamento Muscular</th>
+                                    <th class="p-2">Exercício (3 por músculo)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">A</td><td class="p-2">Quadríceps, Glúteos, Panturrilha</td><td class="p-2">Agachamento Búlgaro Halteres, Cadeira Extensora, Leg Press Vertical, Elevação Pélvica (Glúteo), Abdução de Quadril na Máquina, Panturrilha Sentada</td></tr>
+                                <tr><td class="p-2 font-bold text-white">B</td><td class="p-2">Costas, Bíceps, Tríceps, Abdômen</td><td class="p-2">Remada Baixa Sentada, Puxada Frontal Neutra, Hiperextensão Lombar, Rosca Concentrada, Rosca Inversa, Tríceps Pulley Corda, Tríceps Coice Unilateral, Crunch no Cabo, Abdominal Bicicleta</td></tr>
+                                <tr><td class="p-2 font-bold text-white">C</td><td class="p-2">Posteriores, Glúteos, Ombros</td><td class="p-2">Mesa Flexora, Stiff com Halteres, Agachamento Sumô, Elevação Lateral Máquina, Desenvolvimento Halteres Sentada, Elevação Frontal (Baixa Carga)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo do Plano D -->
+                <div id="training-D" class="training-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">D. Plano Feminino ABCD (4 Exercícios/Músculo)</h3>
+                    <p class="mb-2 text-gray-300">**Frequência:** 4x por semana | **Séries:** 4 | **Repetições:** 8-12 (carga desafiadora, chegando à falha).</p>
+                    <p class="mb-4 text-gray-300">**Cardio:** 4 sessões semanais de **LISS** (45 minutos de bike ou caminhada inclinada na esteira, baixa/moderada intensidade) após o treino de peso.</p>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Dia</th>
+                                    <th class="p-2">Agrupamento Muscular</th>
+                                    <th class="p-2">Exercício (4 por músculo)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">A</td><td class="p-2">Quadríceps, Panturrilha</td><td class="p-2">Agachamento Livre, Leg Press 45º (Pés Juntos), Cadeira Extensora, Hack Machine Agachamento, Panturrilha em Pé</td></tr>
+                                <tr><td class="p-2 font-bold text-white">B</td><td class="p-2">Costas, Bíceps, Tríceps, Abdômen</td><td class="p-2">Puxada Aberta Frontal, Remada Serrote (Unilateral), Remada Baixa Triângulo, Pullover na Máquina, Rosca Alternada, Rosca Scott, Tríceps Testa Polia, Tríceps Francês Halter, Roda Abdominal, Abdominal Canivete, Abdominal Máquina</td></tr>
+                                <tr><td class="p-2 font-bold text-white">C</td><td class="p-2">Posteriores, Glúteos</td><td class="p-2">Elevação Pélvica (Barra), Cadeira Flexora, Stiff com Halteres, Agachamento Sumô (Pesado), Glúteo Máquina (Coice), Cadeira Abdutora (Inclinação para Glúteo)</td></tr>
+                                <tr><td class="p-2 font-bold text-white">D</td><td class="p-2">Peito, Ombros, Abdômen</td><td class="p-2">Supino Inclinado Halteres, Peck Deck (Fly), Crucifixo Máquina, Elevação Lateral Cabo (4 séries), Desenvolvimento Militar, Elevação Frontal Halteres, Prancha Frontal (4 séries, 60s)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE NUTRIÇÃO -->
+        <section class="p-6 md:p-8 border-t border-gray-700">
+            <h2 class="text-3xl font-bold mb-6 text-green-400">3. PLANOS DE NUTRIÇÃO (Sugestões Calóricas)</h2>
+            <p class="text-yellow-400 mb-4 font-semibold text-sm">**ATENÇÃO:** As porções e calorias são sugestões genéricas. Para um plano preciso e individualizado, consulte um nutricionista.</p>
+            
+            <!-- ABAS DE NAVEGAÇÃO DAS DIETAS -->
+            <div class="flex flex-wrap justify-start gap-2 mb-4">
+                <button onclick="showDiet('E')" class="tab-btn-diet px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-green-600 hover:bg-green-700 text-white shadow-md" data-tab="E">Masc. Emagrecimento</button>
+                <button onclick="showDiet('F')" class="tab-btn-diet px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="F">Masc. Massa Magra</button>
+                <button onclick="showDiet('G')" class="tab-btn-diet px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="G">Fem. Emagrecimento</button>
+                <button onclick="showDiet('H')" class="tab-btn-diet px-4 py-2 rounded-full text-sm font-medium transition duration-300 bg-gray-700 hover:bg-gray-600 text-gray-300" data-tab="H">Fem. Massa Magra</button>
+            </div>
+
+            <!-- CONTEÚDO DAS DIETAS -->
+            <div id="diet-content" class="bg-gray-700 p-5 rounded-lg">
+                
+                <!-- Conteúdo da Dieta E (Visível por padrão) -->
+                <div id="diet-E" class="diet-plan">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">E. Dieta Masculina para Emagrecimento (1800 - 2200 Kcal/dia)</h3>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Refeição</th>
+                                    <th class="p-2">Alimento</th>
+                                    <th class="p-2">Quantidade</th>
+                                    <th class="p-2">Observações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">Café da Manhã</td><td class="p-2">Ovos Cozidos / Mexidos, Pão Integral, Café s/ açúcar</td><td class="p-2">3 unidades, 1 fatia, À vontade</td><td class="p-2">Preparo sem óleo.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Manhã</td><td class="p-2">Iogurte Natural Desnatado, Morangos</td><td class="p-2">1 pote (170g), 1 xícara (aprox. 150g)</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Almoço</td><td class="p-2">Peito de Frango / Tilápia Grelhada, Arroz Integral, Salada</td><td class="p-2">120g, 80g (cozido), À vontade</td><td class="p-2">3-4 colheres de sopa de arroz.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Tarde</td><td class="p-2">Whey Protein Concentrado, Maçã</td><td class="p-2">1 scoop (aprox. 30g), 1 unidade</td><td class="p-2">Misturado com água.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Jantar</td><td class="p-2">Carne Vermelha Magra, Brócolis e Couve-Flor</td><td class="p-2">100g, 200g (cozidos)</td><td class="p-2">Grelhada ou assada.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Ceia</td><td class="p-2">Queijo Cottage</td><td class="p-2">100g</td><td class="p-2">Fonte de caseína.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da Dieta F -->
+                <div id="diet-F" class="diet-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">F. Dieta Masculina para Ganho de Massa Magra (2800 - 3200 Kcal/dia)</h3>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Refeição</th>
+                                    <th class="p-2">Alimento</th>
+                                    <th class="p-2">Quantidade</th>
+                                    <th class="p-2">Observações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">Café da Manhã</td><td class="p-2">Omelete (Ovo Inteiro + Claras), Aveia, Banana</td><td class="p-2">2 ovos + 3 claras, 50g, 1 unidade</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Manhã</td><td class="p-2">Sanduíche de Pão Integral, Atum em água</td><td class="p-2">2 fatias, 1 lata (drenado)</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Almoço</td><td class="p-2">Arroz Branco, Feijão, Bife de Frango Grelhado, Batata Doce Cozida</td><td class="p-2">150g (cozido), 100g (cozido), 180g, 150g</td><td class="p-2">Fonte rápida de carboidrato (Arroz).</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Pré-Treino</td><td class="p-2">Pão Francês (sem miolo), Geleia de Fruta (sem açúcar)</td><td class="p-2">1 unidade, 1 colher de sopa</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Pós-Treino</td><td class="p-2">Whey Protein Isolado, Maltodextrina ou Dextrose</td><td class="p-2">1 scoop (aprox. 30g), 40g</td><td class="p-2">Para repor glicogênio rápido.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Jantar</td><td class="p-2">Salmão ou Tilápia Assada, Massa Integral, Azeite Extra Virgem</td><td class="p-2">150g, 100g (cozida), 1 colher de sopa</td><td class="p-2">Fonte de gorduras saudáveis.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Ceia</td><td class="p-2">Caseína ou Iogurte Grego Natural, Castanhas</td><td class="p-2">25g de proteína (ou 200g iogurte), 30g</td><td class="p-2">-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da Dieta G -->
+                <div id="diet-G" class="diet-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">G. Dieta Feminina para Emagrecimento (1400 - 1800 Kcal/dia)</h3>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Refeição</th>
+                                    <th class="p-2">Alimento</th>
+                                    <th class="p-2">Quantidade</th>
+                                    <th class="p-2">Observações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">Café da Manhã</td><td class="p-2">Tapioca, Queijo Cottage Light</td><td class="p-2">1 unidade (30g de goma), 50g</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Manhã</td><td class="p-2">Fruta (Pêra ou Kiwi), Sementes de Chia</td><td class="p-2">1 unidade, 1 colher de sobremesa</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Almoço</td><td class="p-2">Patinho Moído ou Peito de Frango, Quinoa cozida ou Batata Doce, Vegetais Cozidos</td><td class="p-2">100g, 80g (cozida), 100g</td><td class="p-2">Preparo magro.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Tarde</td><td class="p-2">Shake de Whey Protein, Torrada Integral</td><td class="p-2">1 scoop (20-25g), 2 unidades</td><td class="p-2">Misturado com água.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Jantar</td><td class="p-2">Sopa de Legumes, Ovos Cozidos</td><td class="p-2">1 prato fundo, 2 unidades</td><td class="p-2">Sopa sem creme ou queijo.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Ceia</td><td class="p-2">Gelatina Diet</td><td class="p-2">1 porção</td><td class="p-2">-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Conteúdo da Dieta H -->
+                <div id="diet-H" class="diet-plan hidden">
+                    <h3 class="text-xl font-bold mb-3 text-green-300">H. Dieta Feminina para Ganho de Massa Magra (2200 - 2600 Kcal/dia)</h3>
+                    <div class="scroll-content overflow-x-auto">
+                        <table class="w-full min-w-max text-left table-auto">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-600">
+                                    <th class="p-2">Refeição</th>
+                                    <th class="p-2">Alimento</th>
+                                    <th class="p-2">Quantidade</th>
+                                    <th class="p-2">Observações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-600 text-sm">
+                                <tr><td class="p-2 font-bold text-white">Café da Manhã</td><td class="p-2">Mingau de Aveia, Ovos Mexidos</td><td class="p-2">40g de aveia / 150ml leite desnatado, 2 unidades (inteiro)</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Lanche da Manhã</td><td class="p-2">Fruta (Banana ou Mamão), Pasta de Amendoim Integral</td><td class="p-2">1 unidade, 1 colher de sopa (15g)</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Almoço</td><td class="p-2">Arroz Integral, Feijão, Sobrecoxa de Frango sem pele, Salada</td><td class="p-2">100g (cozido), 80g (cozido), 120g, À vontade</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Pré-Treino</td><td class="p-2">Batata Inglesa Cozida, Café Forte</td><td class="p-2">100g, 1 xícara</td><td class="p-2">-</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Pós-Treino</td><td class="p-2">Whey Protein + Creatina, Pão de Forma Integral</td><td class="p-2">1 scoop + 5g, 2 fatias</td><td class="p-2">Pão com 1 fatia de peito de peru.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Jantar</td><td class="p-2">Tilápia Grelhada, Batata Doce Cozida, Legumes salteados no azeite</td><td class="p-2">120g, 150g, 100g</td><td class="p-2">Azeite: 1 colher de chá.</td></tr>
+                                <tr><td class="p-2 font-bold text-white">Ceia</td><td class="p-2">Queijo Mussarela Light</td><td class="p-2">50g</td><td class="p-2">-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSÃO -->
+        <footer class="p-6 md:p-8 mt-4 bg-gray-900 border-t-4 border-green-500">
+            <h2 class="text-2xl font-bold mb-3 text-green-400">4. CONCLUSÃO</h2>
+            <p class="text-gray-300">A chave para a sua transformação está na **consistência** e na **intensidade**. Lembre-se, treinar até a falha não é opcional, é o catalisador para a hipertrofia. Combine seus treinos (Plano ABC/ABCD) com a dieta (Emagrecimento/Massa Magra) mais adequada ao seu objetivo e observe os resultados em poucas semanas.</p>
+            
+            <div class="mt-4 p-4 bg-green-600/20 rounded-lg text-green-300 font-semibold">
+                **Recomendação de Hidratação:** Beba, no mínimo, 3-4 litros de água por dia, independentemente do seu objetivo.
+            </div>
+
+            <p class="mt-6 text-center text-lg font-extrabold text-white">
+                <span class="text-gray-400">🖤 Nutri Plan: Sua meta, nossa ciência. </span><span class="text-green-400">💚</span>
+            </p>
+            <p class="text-xs text-center text-gray-500 mt-2">***Direitos Autorais Nutri Plan - Não copie, treine!***</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Função para alternar entre os planos de treinamento (A, B, C, D)
+        function showTraining(planId) {
+            // Esconde todos os planos
+            document.querySelectorAll('.training-plan').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Mostra o plano desejado
+            document.getElementById('training-' + planId).classList.remove('hidden');
+
+            // Atualiza os estilos dos botões (abas)
+            document.querySelectorAll('.tab-btn-training').forEach(btn => {
+                if (btn.getAttribute('data-tab') === planId) {
+                    btn.classList.remove('bg-gray-700', 'hover:bg-gray-600', 'text-gray-300');
+                    btn.classList.add('bg-green-600', 'hover:bg-green-700', 'text-white');
+                } else {
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-700', 'text-white');
+                    btn.classList.add('bg-gray-700', 'hover:bg-gray-600', 'text-gray-300');
+                }
+            });
+        }
+
+        // Função para alternar entre os planos de dieta (E, F, G, H)
+        function showDiet(planId) {
+            // Esconde todas as dietas
+            document.querySelectorAll('.diet-plan').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Mostra a dieta desejada
+            document.getElementById('diet-' + planId).classList.remove('hidden');
+
+            // Atualiza os estilos dos botões (abas)
+            document.querySelectorAll('.tab-btn-diet').forEach(btn => {
+                if (btn.getAttribute('data-tab') === planId) {
+                    btn.classList.remove('bg-gray-700', 'hover:bg-gray-600', 'text-gray-300');
+                    btn.classList.add('bg-green-600', 'hover:bg-green-700', 'text-white');
+                } else {
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-700', 'text-white');
+                    btn.classList.add('bg-gray-700', 'hover:bg-gray-600', 'text-gray-300');
+                }
+            });
+        }
+        
+        // Inicializa o conteúdo ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Garante que a primeira aba de cada seção está ativa no carregamento
+            showTraining('A');
+            showDiet('E');
+        });
+
+    </script>
+</body>
+</html>
